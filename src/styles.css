@@ -1,0 +1,246 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Helvetica, Arial, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji';
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    /* The side panel is a fixed-viewport surface: never let the page itself scroll. */
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background: var(--pf-canvas, #09090b);
+    color: var(--pf-text, #f4f4f5);
+    overflow: hidden;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--pf-accent, #6366f1);
+    color: var(--pf-accent-text, #fff);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--pf-accent, #6366f1);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Slim, theme-aware scrollbars */
+  .pf-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pf-border-strong) transparent;
+    overscroll-behavior: contain;
+  }
+  .pf-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .pf-scroll::-webkit-scrollbar-thumb {
+    background: var(--pf-border-strong);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  .pf-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--pf-text-muted);
+    background-clip: content-box;
+  }
+  .pf-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .pf-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--pf-border-strong);
+    outline: none;
+    cursor: pointer;
+  }
+  .pf-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--pf-accent);
+    border: 2px solid var(--pf-canvas);
+    box-shadow: 0 0 0 1px var(--pf-border-strong);
+    transition: transform 0.12s ease;
+  }
+  .pf-range::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  .pf-glass {
+    background-color: rgba(var(--pf-sidebar-rgb), var(--pf-surface-alpha));
+    backdrop-filter: blur(var(--pf-blur));
+    -webkit-backdrop-filter: blur(var(--pf-blur));
+  }
+
+  .pf-panel {
+    background-color: rgba(var(--pf-sidebar-rgb), var(--pf-surface-alpha));
+    backdrop-filter: blur(var(--pf-blur));
+    -webkit-backdrop-filter: blur(var(--pf-blur));
+  }
+
+  .pf-elevated {
+    background-color: rgba(var(--pf-elevated-rgb), var(--pf-elevated-alpha));
+  }
+
+  .pf-window {
+    background-color: rgba(var(--pf-window-rgb), var(--pf-window-alpha));
+  }
+
+  .pf-canvas {
+    background-color: var(--pf-canvas);
+  }
+
+  .pf-hover:hover {
+    background-color: var(--pf-hover);
+  }
+
+  /* Primary action button: a lit, tactile fill derived from the active accent. */
+  .pf-btn-accent {
+    position: relative;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--pf-accent) 80%, white) 0%,
+      var(--pf-accent) 52%,
+      color-mix(in srgb, var(--pf-accent) 86%, black) 100%
+    );
+    color: var(--pf-accent-text);
+    border: 1px solid color-mix(in srgb, var(--pf-accent) 68%, black);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+      0 1px 2px rgba(0, 0, 0, 0.3),
+      0 8px 18px -8px color-mix(in srgb, var(--pf-accent) 85%, transparent);
+    transition:
+      transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.16s ease,
+      filter 0.16s ease;
+  }
+  .pf-btn-accent:hover:not(:disabled) {
+    filter: brightness(1.07) saturate(1.05);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.36),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+      0 2px 4px rgba(0, 0, 0, 0.3),
+      0 12px 26px -10px color-mix(in srgb, var(--pf-accent) 95%, transparent);
+  }
+  .pf-btn-accent:active:not(:disabled) {
+    filter: brightness(0.96);
+    transform: translateY(0) scale(0.985);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 2px 6px -2px color-mix(in srgb, var(--pf-accent) 60%, transparent);
+  }
+  .pf-btn-accent:disabled {
+    filter: saturate(0.55) brightness(0.82);
+    box-shadow: none;
+  }
+
+  /* Chamfered "workspace bar" silhouette, sized by the appearance slider. */
+  .pf-chamfer {
+    clip-path: var(--pf-chamfer-clip, none);
+  }
+
+  .pf-fade-in {
+    animation: pf-fade-in 0.18s ease-out;
+  }
+  .pf-slide-in {
+    animation: pf-slide-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pf-pop {
+    animation: pf-pop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pf-clamp-1 {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@keyframes pf-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pf-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pf-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-fade-in,
+  .pf-slide-in,
+  .pf-pop {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
