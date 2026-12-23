@@ -344,6 +344,9 @@ export function PaneFlowProvider({ children }) {
     const onCreated = (tab) => {
       if (!tab || typeof tab.id !== 'number' || tab.incognito) return;
       if (!settingsRef.current.behavior.autoAssignNewTabs) return;
+      // The dashboard itself is PaneFlow UI, never a workspace tab.
+      const ownBase = chrome.runtime.getURL('');
+      if (ownBase && tab.url && tab.url.startsWith(ownBase)) return;
 
       const known = new Set(workspacesRef.current.map((ws) => ws.id));
       const openerRecord = tab.openerTabId != null ? assignmentsRef.current[String(tab.openerTabId)] : null;

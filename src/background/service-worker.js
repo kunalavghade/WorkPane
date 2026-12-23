@@ -68,9 +68,12 @@ async function refreshBadge() {
 
     const activeWorkspace = (ui && ui.activeWorkspaceId) || INBOX_ID;
     const tabs = await chrome.tabs.query({ windowType: 'normal' });
+    const ownBase = chrome.runtime.getURL('');
+    if (!ownBase) return;
 
     let count = 0;
     for (const tab of tabs) {
+      if (tab.url && tab.url.startsWith(ownBase)) continue;
       const record = assignments ? assignments[String(tab.id)] : null;
       const wsId = (record && record.ws) || INBOX_ID;
       if (wsId === activeWorkspace) count += 1;

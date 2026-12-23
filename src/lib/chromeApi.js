@@ -26,10 +26,27 @@ const quiet = async (promise, fallback = undefined) => {
 
 const api = () => (isExtension ? chrome : null);
 
+/** PaneFlow's own pages (dashboard/side panel opened as tabs) are UI, not user tabs. */
+export const isOwnPage = (url) => {
+  if (!url || !isExtension) return false;
+  try {
+    const base = chrome.runtime.getURL('');
+    return Boolean(base) && url.startsWith(base);
+  } catch {
+    return false;
+  }
+};
+
 export const queryTabs = async () => {
   if (!isExtension) return [];
   const tabs = await quiet(chrome.tabs.query({}), []);
-  return tabs.filter((tab) => typeof tab.id === 'number' && typeof tab.windowId === 'number' && tab.windowId >= 0);
+  return tabs.filter(
+    (tab) =>
+      typeof tab.id === 'number' &&
+      typeof tab.windowId === 'number' &&
+      tab.windowId >= 0 &&
+      !isOwnPage(tab.url)
+  );
 };
 
 export const queryWindows = async () => {
@@ -359,7 +376,10 @@ export const openDashboard = async () => {
     return null;
   }
   const base = chrome.runtime.getURL('index.html');
-  const [existing] = await quiet(chrome.tabs.query({ url: `${base}*` }), []);
+  // Query everything and match ourselves: URL-pattern queries against
+  // chrome-extension:// pages behave differently across Chromium browsers.
+  const all = await quiet(chrome.tabs.query({}), []);
+  const existing = all.find((tab) => tab.url && (tab.url === base || tab.url.startsWith(base)));
   if (existing) {
     await activateTab(existing.id);
     return existing;
