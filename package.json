@@ -8,9 +8,10 @@
     "dev": "vite",
     "build": "vite build",
     "watch": "vite build --watch --mode development",
+    "preview": "vite build --mode preview && vite preview --mode preview --port 4173 --strictPort",
+    "verify": "node scripts/verify-dist.mjs",
     "icons": "node scripts/generate-icons.mjs",
-    "zip": "npm run build && rm -f paneflow.zip && cd dist && zip -qr ../paneflow.zip . && cd ..",
-    "preview": "vite preview"
+    "zip": "npm run build && npm run verify && rm -f paneflow.zip && cd dist && zip -qr ../paneflow.zip . && cd .."
   },
   "dependencies": {
     "clsx": "^2.1.1",

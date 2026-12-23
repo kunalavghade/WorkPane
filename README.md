@@ -29,11 +29,11 @@ To package a zip for the Chrome Web Store: `npm run zip` → `paneflow.zip`.
 
 ### Design preview without installing
 
-`npm run dev` (or `npm run preview` after a build) serves the same UI in a plain browser
-tab. When `chrome.runtime` is absent, `src/dev/previewChrome.js` installs an in-memory
-`chrome.*` shim with two seeded windows and twelve tabs, so every screen renders with
-realistic data. Inside the real extension the shim detects `chrome.runtime.id` and does
-nothing.
+`npm run dev` (or `npm run preview`) serves the same UI in a plain browser tab from
+`dist-preview/`, without touching the production `dist/` build. When `chrome.runtime` is
+absent, `src/dev/previewChrome.js` installs an in-memory `chrome.*` shim with two seeded
+windows and twelve tabs, so every screen renders with realistic data. Production builds
+swap that shim for an empty module, so the shipped extension contains no preview code.
 
 ```bash
 npm run preview
@@ -190,6 +190,7 @@ src/
 | `npm run dev` | Vite dev server with the preview shim (open `/index.html` or `/sidepanel.html`). |
 | `npm run build` | Production build into `dist/` (the loadable extension). |
 | `npm run watch` | Rebuild on change for `chrome://extensions` reload loops. |
-| `npm run preview` | Serve the last build at `http://localhost:4173`. |
-| `npm run zip` | Build and zip `dist/` into `paneflow.zip`. |
+| `npm run preview` | Build the preview bundle in `dist-preview/` and serve it at `http://localhost:4173`. |
+| `npm run verify` | Check `dist/` (manifest references, missing files, no preview code). |
+| `npm run zip` | Build, verify and zip `dist/` into `paneflow.zip`. |
 | `npm run icons` | Regenerate `public/icons/*.png`. |
